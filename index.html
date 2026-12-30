@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111c18" />
+  <title>BIGFOOT — Proof of Existence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Fieldwork home"><span class="brand-mark">F</span><span>FIELDWORK<span class="brand-divider">/</span><span class="brand-sub">PARANORMAL RESEARCH</span></span></a>
+      <div class="expedition-label"><span class="live-dot"></span> EXPEDITION 07 <span class="top-separator">/</span> CASCADE RANGE</div>
+      <button class="icon-btn sound-toggle" id="soundBtn" aria-label="Toggle ambient effects" title="Toggle ambient effects">♫</button>
+    </header>
+
+    <section class="mission-strip">
+      <div class="mission-copy"><span class="eyebrow">FIELD DOSSIER <span class="mono">#BF-071</span></span><h1>PROOF OF <span>EXISTENCE</span></h1><p>Find the truth. Bring it home.</p></div>
+      <div class="objective-row" id="objectives"></div>
+      <button class="help-btn" id="helpBtn"><span>?</span> FIELD GUIDE</button>
+    </section>
+
+    <section class="play-layout">
+      <div class="view-column">
+        <div class="scene-frame">
+          <canvas id="world" aria-label="Forest field view"></canvas>
+          <div class="scene-vignette"></div>
+          <div class="scene-topline"><div class="location-chip"><span class="pin">⌖</span><span id="locationName">RESEARCH STATION</span></div><div class="weather-chip"><span id="weatherIcon">☁</span><span id="weatherName">CLEAR</span><span class="chip-divider">·</span><span id="timeLabel">21:14</span></div></div>
+          <div class="scene-alert hidden" id="alert"></div>
+          <div class="scene-crosshair" id="crosshair"><i></i><b></b></div>
+          <div class="scene-bottomline"><div class="coordinates"><span class="gps-led"></span><span id="coords">47° 32′ N&nbsp; 121° 41′ W</span></div><div class="scene-hint" id="sceneHint">WASD / ARROWS TO MOVE</div></div>
+          <div class="action-toast" id="toast"></div>
+          <div class="recording-indicator hidden" id="recording"><span class="record-dot"></span> REC <span id="recordTime">00:00</span></div>
+        </div>
+        <div class="controls-bar">
+          <div class="move-legend"><div class="key-cluster"><kbd>W</kbd><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div><span class="legend-label">MOVE</span><span class="legend-divider"></span><kbd class="wide-key">E</kbd><span class="legend-label">INVESTIGATE</span></div>
+          <div class="quick-actions">
+            <button class="tool-button active" id="cameraBtn"><span class="tool-icon">◎</span><span>CAMERA</span><kbd>1</kbd></button>
+            <button class="tool-button" id="dartBtn"><span class="tool-icon dart-icon">⌁</span><span>DART GUN</span><kbd>2</kbd></button>
+            <button class="tool-button" id="flashBtn"><span class="tool-icon">◉</span><span>FLASHLIGHT</span><kbd>F</kbd></button>
+            <button class="tool-button" id="nightBtn"><span class="tool-icon">◐</span><span>NIGHT VISION</span><kbd>N</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <section class="panel-card vitals-card">
+          <div class="panel-heading"><span>FIELD STATUS</span><span class="status-live">LIVE</span></div>
+          <div class="vital-row"><div class="vital-title"><span class="vital-symbol">♡</span> CONDITION</div><span class="vital-value" id="healthValue">100%</span></div>
+          <div class="meter"><span id="healthMeter" style="width:100%"></span></div>
+          <div class="threat-row"><span>THREAT LEVEL</span><span id="threatLabel" class="threat-low">LOW</span></div>
+          <div class="threat-meter"><i id="threatMeter"></i></div>
+          <div class="state-line"><span class="state-pulse"></span><span>SUBJECT</span><strong id="aiState">UNCONFIRMED</strong></div>
+        </section>
+
+        <section class="panel-card map-card">
+          <div class="panel-heading"><span>TRACKING MAP</span><button class="text-btn" id="gpsBtn">GPS <span id="gpsState">ON</span></button></div>
+          <div class="map-wrap"><canvas id="minimap" width="280" height="176"></canvas><div class="map-overlay" id="mapOverlay">SIGNAL LOST</div></div>
+          <div class="map-legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-target"></i> SUBJECT</span><span><i class="legend-site"></i> SITES</span></div>
+        </section>
+
+        <section class="panel-card evidence-card">
+          <div class="panel-heading"><span>EVIDENCE LOG</span><span class="credibility"><b id="credibility">00</b> / 100</span></div>
+          <div class="evidence-list" id="evidenceList"></div>
+          <div class="sample-status" id="sampleStatus"><span class="sample-icon">✣</span><span>SPECIMEN CONTAINER</span><b>EMPTY</b></div>
+        </section>
+
+        <section class="panel-card equipment-card">
+          <div class="panel-heading"><span>PACK INVENTORY</span><span class="mono small-muted">04 ITEMS</span></div>
+          <div class="inventory-grid"><div class="inventory-item"><span>◉</span><b>CAMERA</b><small><i id="batteryBars"></i><em id="batteryText">82%</em></small></div><div class="inventory-item"><span>⌁</span><b>DARTS</b><small><i id="dartCount">3 / 3</i></small></div></div>
+        </section>
+        <button class="submit-button" id="submitBtn"><span>▣</span> RETURN &amp; SUBMIT EVIDENCE <b>→</b></button>
+      </aside>
+    </section>
+    <footer class="footer"><span>CASCADE FIELD STATION <span class="footer-dot">•</span> <span id="weatherFooter">DRY CONDITIONS</span></span><span>PROTOCOL 04.7 <span class="footer-dot">•</span> <span id="dayLabel">NIGHT WATCH</span></span></footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modal">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-kicker" id="modalKicker">FIELD GUIDE / 01</div><h2 id="modalTitle">A presence in the trees.</h2><div id="modalContent"></div><button class="modal-continue" id="modalContinue">UNDERSTOOD <span>→</span></button></section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
